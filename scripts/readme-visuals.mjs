@@ -36,8 +36,10 @@ try {
   await page.getByPlaceholder('0.00', { exact: true }).first().fill('230');
   await shot('02-portfolio', 'Portfolio positions and browser-local purchase details.');
   await page.getByRole('button', { name: 'Details', exact: true }).first().click();
-  await page.getByText('Loading stock details').waitFor({ state: 'hidden' }).catch(() => {});
-  await page.locator('svg').first().waitFor();
+  await page.waitForURL('**/stock-details?symbol=AAPL');
+  await page.getByRole('heading', { name: 'Apple Inc. (AAPL)', exact: true }).waitFor();
+  await page.getByRole('heading', { name: 'Weekly Data', exact: true }).waitFor();
+  await page.locator('svg circle').first().waitFor();
   await shot('03-history', 'Historical charts rendered from synthetic quote data.');
 
   await writeFile(`${out}/capture-manifest.json`, JSON.stringify({ capturedFrom: process.env.GITHUB_SHA || 'local checkout', data: 'Synthetic demonstration data', screens: captures }, null, 2) + '\n');
