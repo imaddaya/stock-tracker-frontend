@@ -1,81 +1,40 @@
-# 📈 Stock Tracker Frontend
+# Stock Tracker
 
-A Next.js frontend for a full-stack stock portfolio tracking application.
+A Next.js portfolio tracker with account verification, stock search, historical charts and email reminders, backed by a separate FastAPI service.
 
-The application allows users to create an account, search for stocks, maintain a personal portfolio, view market data and historical charts, track basic profit/loss information, manage an Alpha Vantage API key, and configure email reminders.
+**Next.js · React · TypeScript · Tailwind CSS · FastAPI · PostgreSQL · Alpha Vantage**
 
-The frontend communicates with a separate FastAPI backend.
+[Backend repository](https://github.com/imaddaya/stock-tracker-backend) · [Local setup](#prerequisites)
 
-## 🔗 Related Repository
+## Try it step by step
 
-Backend:
+The screenshots use the real frontend with a synthetic account and market-data fixtures. The animated screen tour follows search, portfolio tracking and historical charts.
 
-https://github.com/imaddaya/stock-tracker-backend
+![Stock search, portfolio and chart screen tour](docs/screenshots/walkthrough.gif)
 
-## ✨ Features
+### 1. Find a stock
 
-### 🔐 Authentication
+After registering, verifying your email and signing in, enter a company name or ticker in the search field. Click **Add to my stocks** beside a result.
 
-- User registration and login
-- Email verification
-- Password reset through email
-- JWT-based authenticated requests
-- Account deletion confirmation
-- Automatic redirect for unauthenticated users
+![Search suggestions and the add-to-portfolio control](docs/screenshots/01-search.png)
 
-### 📊 Stock Search and Portfolio
+### 2. Track your position
 
-- Search stocks by ticker symbol or company name
-- Paginated stock search results
-- Add stocks to a personal portfolio
-- Remove stocks from the portfolio
-- Refresh individual stock market data
-- View detailed information for each stock
+Open **My Stocks** from the settings menu. Enter the quantity and purchase price to calculate position value and profit/loss. These two fields are saved in this browser; saved stock membership is stored by the backend.
 
-### 📈 Stock Data Visualization
+![Portfolio with example quantity and purchase price](docs/screenshots/02-portfolio.png)
 
-- Weekly stock data
-- Monthly stock data
-- Interactive chart points
-- Detailed OHLC market information
-- Volume and dividend information
-- Horizontally scrollable charts for larger datasets
+### 3. Explore price history
 
-### 💰 Portfolio Tracking
+Click **Details** for a stock to view its weekly and monthly history. Explore chart points for OHLC, volume and dividend information.
 
-Users can locally record:
+![Historical stock charts rendered by the frontend](docs/screenshots/03-history.png)
 
-- Number of shares owned
-- Purchase price
-- Estimated current position value
-- Profit or loss
-- Profit/loss percentage
+### 4. Configure your account
 
-Quantity and purchase-price information is currently stored in the browser using `localStorage`.
+Open **Profile** to manage the account's Alpha Vantage key, reminder time and time zone. Start the backend scheduler to deliver enabled email summaries.
 
-### ⚙️ Profile Settings
-
-- View account information
-- Update Alpha Vantage API key
-- Masked API key display
-- Configure email reminder settings
-- Select reminder timezone
-- Request a password reset
-- Delete an account
-
-## 🧰 Tech Stack
-
-- Next.js 15
-- React 19
-- TypeScript
-- ESLint
-- Prettier
-- Husky
-- lint-staged
-
-The application uses a shared API client for communication with the FastAPI backend.
-
-## ✅ Prerequisites
+## Prerequisites
 
 Before running the frontend, install:
 
@@ -85,7 +44,7 @@ Before running the frontend, install:
 
 The backend should also be running locally.
 
-## 🚀 Installation
+## Installation
 
 Clone the repository:
 
@@ -105,7 +64,7 @@ Install dependencies:
 npm ci
 ```
 
-## 🌐 Environment Configuration
+## Environment configuration
 
 Copy the included environment template:
 
@@ -127,7 +86,7 @@ NEXT_PUBLIC_BACKEND_URL=http://127.0.0.1:8000
 
 Do not commit `.env.local`.
 
-## ▶️ Running the Application
+## Run the application
 
 Make sure the FastAPI backend is running at:
 
@@ -149,7 +108,7 @@ http://127.0.0.1:3000
 
 Using `127.0.0.1` consistently is recommended for local development because the backend CORS configuration must match the frontend origin.
 
-## 🧪 Quality Checks
+## Quality checks
 
 See [the testing guide](docs/TESTING.md) for browser setup, mocked API boundaries, and real integration checks. GitHub Actions runs lint, TypeScript, the production build, and the Playwright suite on pushes and pull requests.
 
@@ -171,7 +130,7 @@ Start the production build:
 npm run start
 ```
 
-## 🗂️ Project Structure
+## Project structure
 
 ```text
 stock-tracker-frontend/
@@ -186,7 +145,7 @@ stock-tracker-frontend/
 └── README.md
 ```
 
-## 🔌 Backend Integration
+## Backend integration
 
 Authenticated API requests are centralized through:
 
@@ -210,7 +169,7 @@ Major backend integrations include:
 - Weekly and monthly stock data
 - Email reminder settings
 
-## 🔑 Alpha Vantage
+## Alpha Vantage
 
 Stock market data is provided through Alpha Vantage via the backend.
 
@@ -220,13 +179,13 @@ An Alpha Vantage API key can be obtained from:
 
 https://www.alphavantage.co/
 
-## 📧 Email Features
+## Email features
 
 Email verification, password-reset messages, account-deletion confirmation, and portfolio reminders depend on the backend email configuration.
 
 Scheduled reminder delivery is handled by the backend scheduler process rather than by the frontend.
 
-## 🔒 Security Notes
+## Security notes
 
 - Environment-specific configuration is kept outside source control.
 - `.env.local` is ignored by Git.
@@ -235,6 +194,6 @@ Scheduled reminder delivery is handled by the backend scheduler process rather t
 - Stored Alpha Vantage API keys are displayed only in masked form.
 - Sensitive backend credentials are never included in the frontend repository.
 
-## 📄 License
+## License
 
 This project is intended as a portfolio and educational project.
